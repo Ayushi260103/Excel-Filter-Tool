@@ -13,12 +13,12 @@ import {
 /* ─────────────────────────────────────────────────────────────────── */
 
 const PRESETS = [
-  { id: "all",     label: "All Domains" },
+  { id: "all", label: "All Domains" },
   { id: "expired", label: "Expired" },
-  { id: "30d",     label: "≤ 30 Days" },
-  { id: "90d",     label: "31 – 90 Days" },
-  { id: "365d",    label: "91 – 365 Days" },
-  { id: "custom",  label: "Custom Range" },
+  { id: "30d", label: "≤ 30 Days" },
+  { id: "90d", label: "31 – 90 Days" },
+  { id: "365d", label: "91 – 365 Days" },
+  { id: "custom", label: "Custom Range" },
 ];
 
 /* ─────────────────────────────────────────────────────────────────── */
@@ -37,27 +37,26 @@ function getDaysLeft(parsedExpiry) {
 /* ─────────────────────────────────────────────────────────────────── */
 
 function StatusBadge({ days }) {
-  if (isNaN(days))  return <span className="text-slate-300 text-xs">—</span>;
-  if (days < 0)     return <Badge color="red"    label="Expired"  />;
-  if (days <= 30)   return <Badge color="orange" label="Urgent"   />;
-  if (days <= 90)   return <Badge color="amber"  label="Soon"     />;
-  return               <Badge color="green"  label="Active"   />;
+  if (isNaN(days)) return <span className="text-slate-300 text-xs">—</span>;
+  if (days < 0) return <Badge color="red" label="Expired" />;
+  if (days <= 30) return <Badge color="orange" label="Urgent" />;
+  if (days <= 90) return <Badge color="amber" label="Soon" />;
+  return <Badge color="green" label="Active" />;
 }
 
 const BADGE_STYLES = {
-  red:    "text-red-700    bg-red-50    border-red-200",
+  red: "text-red-700    bg-red-50    border-red-200",
   orange: "text-orange-700 bg-orange-50 border-orange-200",
-  amber:  "text-amber-700  bg-amber-50  border-amber-200",
-  green:  "text-emerald-700 bg-emerald-50 border-emerald-200",
+  amber: "text-amber-700  bg-amber-50  border-amber-200",
+  green: "text-emerald-700 bg-emerald-50 border-emerald-200",
 };
 
 function Badge({ color, label }) {
   return (
     <span className={`inline-flex items-center text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${BADGE_STYLES[color]}`}>
-      <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${
-        color === "red" ? "bg-red-500" : color === "orange" ? "bg-orange-500" :
-        color === "amber" ? "bg-amber-500" : "bg-emerald-500"
-      }`} />
+      <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${color === "red" ? "bg-red-500" : color === "orange" ? "bg-orange-500" :
+          color === "amber" ? "bg-amber-500" : "bg-emerald-500"
+        }`} />
       {label}
     </span>
   );
@@ -78,14 +77,14 @@ function SortIcon({ column }) {
 /* ─────────────────────────────────────────────────────────────────── */
 
 export default function App() {
-  const [data,        setData]        = useState([]);
-  const [fileName,    setFileName]    = useState("");
-  const [isDragging,  setIsDragging]  = useState(false);
-  const [activePreset,setActivePreset]= useState("all");
-  const [fromDate,    setFromDate]    = useState("");
-  const [toDate,      setToDate]      = useState("");
-  const [sorting,     setSorting]     = useState([]);
-  const [loading,     setLoading]     = useState(false);
+  const [data, setData] = useState([]);
+  const [fileName, setFileName] = useState("");
+  const [isDragging, setIsDragging] = useState(false);
+  const [activePreset, setActivePreset] = useState("all");
+  const [fromDate, setFromDate] = useState("");
+  const [toDate, setToDate] = useState("");
+  const [sorting, setSorting] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   /* ── file processing ─────────────────────────────────────────── */
   const processFile = (file) => {
@@ -93,13 +92,13 @@ export default function App() {
     setFileName(file.name);
     const reader = new FileReader();
     reader.onload = (evt) => {
-      const wb    = XLSX.read(evt.target.result, { type: "binary" });
+      const wb = XLSX.read(evt.target.result, { type: "binary" });
       const sheet = wb.Sheets[wb.SheetNames[0]];
-      const rows  = XLSX.utils.sheet_to_json(sheet, { raw: false });
+      const rows = XLSX.utils.sheet_to_json(sheet, { raw: false });
       setData(rows.map((r) => ({
-        domain:        r["DOMAIN NAME"],
-        originalExpiry:r["EXPIRY DATE"],
-        parsedExpiry:  new Date(r["EXPIRY DATE"]),
+        domain: r["DOMAIN NAME"],
+        originalExpiry: r["EXPIRY DATE"],
+        parsedExpiry: new Date(r["EXPIRY DATE"]),
       })));
       setActivePreset("all");
       setFromDate(""); setToDate(""); setSorting([]);
@@ -121,12 +120,12 @@ export default function App() {
       if (isNaN(d)) return activePreset === "all";
       switch (activePreset) {
         case "expired": return d < 0;
-        case "30d":     return d >= 0 && d <= 30;
-        case "90d":     return d > 30 && d <= 90;
-        case "365d":    return d > 90  && d <= 365;
+        case "30d": return d >= 0 && d <= 30;
+        case "90d": return d > 30 && d <= 90;
+        case "365d": return d > 90 && d <= 365;
         case "custom":
           if (fromDate && row.parsedExpiry < new Date(fromDate)) return false;
-          if (toDate   && row.parsedExpiry > new Date(toDate))   return false;
+          if (toDate && row.parsedExpiry > new Date(toDate)) return false;
           return true;
         default: return true;
       }
@@ -150,7 +149,7 @@ export default function App() {
       cell: ({ getValue }) => {
         const d = getValue();
         if (isNaN(d)) return <span className="text-slate-300">—</span>;
-        if (d < 0)    return <span className="text-red-500 font-semibold">Expired</span>;
+        if (d < 0) return <span className="text-red-500 font-semibold">Expired</span>;
         return <span className="font-semibold text-slate-700 tabular-nums">{d}d</span>;
       },
     },
@@ -175,7 +174,7 @@ export default function App() {
   /* ── CSV export ──────────────────────────────────────────────── */
   const downloadCSV = () => {
     setLoading(true);
-  
+
     setTimeout(() => {
       const csv = Papa.unparse(
         table.getRowModel().rows.map((row) => ({
@@ -184,14 +183,14 @@ export default function App() {
           "DAYS LEFT": getDaysLeft(row.original.parsedExpiry),
         }))
       );
-  
+
       const a = document.createElement("a");
       a.href = URL.createObjectURL(
         new Blob([csv], { type: "text/csv;charset=utf-8;" })
       );
       a.download = "filtered_domains.csv";
       a.click();
-  
+
       setLoading(false);
     }, 100); // small delay allows UI to render loader
   };
@@ -207,13 +206,13 @@ export default function App() {
         }}
       >
         <div className="flex flex-col items-center space-y-8">
-  
+
           {/* Animated Spinner */}
           <div className="relative">
             <div className="w-20 h-20 rounded-full border-4 border-indigo-500/20"></div>
             <div className="absolute inset-0 w-20 h-20 rounded-full border-4 border-indigo-500 border-t-transparent animate-spin"></div>
           </div>
-  
+
           {/* Loading Text */}
           <div className="text-center">
             <h2 className="text-xl font-semibold tracking-wide">
@@ -223,14 +222,14 @@ export default function App() {
               Please wait while we parse your domains
             </p>
           </div>
-  
+
           {/* Subtle Animated Dots */}
           <div className="flex space-x-2">
             <div className="w-2 h-2 bg-indigo-400 rounded-full animate-bounce"></div>
             <div className="w-2 h-2 bg-indigo-400 rounded-full animate-bounce delay-150"></div>
             <div className="w-2 h-2 bg-indigo-400 rounded-full animate-bounce delay-300"></div>
           </div>
-  
+
         </div>
       </div>
     );
@@ -287,22 +286,20 @@ export default function App() {
               onDrop={handleDrop}
               onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
               onDragLeave={() => setIsDragging(false)}
-              className={`border-2 border-dashed rounded-2xl transition-all duration-200 ${
-                isDragging
+              className={`border-2 border-dashed rounded-2xl transition-all duration-200 ${isDragging
                   ? "border-violet-400 bg-violet-50"
                   : fileLoaded
-                  ? "border-emerald-200 bg-emerald-50/40 hover:border-violet-300"
-                  : "border-slate-200 hover:border-violet-300 hover:bg-violet-50/20"
-              }`}
+                    ? "border-emerald-200 bg-emerald-50/40 hover:border-violet-300"
+                    : "border-slate-200 hover:border-violet-300 hover:bg-violet-50/20"
+                }`}
             >
               <div className="flex flex-col items-center justify-center py-12 px-6 text-center">
 
                 {/* icon */}
-                <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-5 transition-all ${
-                  isDragging ? "bg-violet-100 border border-violet-200" :
-                  fileLoaded ? "bg-emerald-100 border border-emerald-200" :
-                  "bg-slate-50 border border-slate-200"
-                }`}>
+                <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-5 transition-all ${isDragging ? "bg-violet-100 border border-violet-200" :
+                    fileLoaded ? "bg-emerald-100 border border-emerald-200" :
+                      "bg-slate-50 border border-slate-200"
+                  }`}>
                   {fileLoaded && !isDragging ? (
                     <svg className="w-8 h-8 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -372,11 +369,10 @@ export default function App() {
                       <button
                         key={p.id}
                         onClick={() => setActivePreset(p.id)}
-                        className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-all duration-150 ${
-                          isActive
+                        className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-all duration-150 ${isActive
                             ? "text-white border-transparent"
                             : "bg-white text-slate-600 border-slate-200 hover:border-violet-300 hover:text-violet-700 hover:bg-violet-50"
-                        }`}
+                          }`}
                         style={isActive ? {
                           background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
                           boxShadow: "0 4px 14px rgba(124,58,237,0.30)",
@@ -486,9 +482,8 @@ export default function App() {
                         {table.getRowModel().rows.map((row, idx) => (
                           <tr
                             key={row.id}
-                            className={`border-b border-slate-50 transition-colors hover:bg-violet-50/40 ${
-                              idx % 2 === 0 ? "bg-white" : "bg-slate-50/50"
-                            }`}
+                            className={`border-b border-slate-50 transition-colors hover:bg-violet-50/40 ${idx % 2 === 0 ? "bg-white" : "bg-slate-50/50"
+                              }`}
                           >
                             <td className="px-5 py-3.5 text-slate-300 text-xs font-medium tabular-nums">
                               {idx + 1}
@@ -496,13 +491,12 @@ export default function App() {
                             {row.getVisibleCells().map((cell, ci) => (
                               <td
                                 key={cell.id}
-                                className={`px-5 py-3.5 ${
-                                  ci === 0
+                                className={`px-5 py-3.5 ${ci === 0
                                     ? "text-slate-800 font-semibold"
                                     : ci === 1
-                                    ? "text-slate-500 font-mono text-xs tracking-wide"
-                                    : "text-slate-700"
-                                }`}
+                                      ? "text-slate-500 font-mono text-xs tracking-wide"
+                                      : "text-slate-700"
+                                  }`}
                               >
                                 {flexRender(cell.column.columnDef.cell, cell.getContext())}
                               </td>
