@@ -180,6 +180,7 @@ export default function App() {
         table.getRowModel().rows.map((row) => ({
           "DOMAIN NAME": row.original.domain,
           "EXPIRY DATE": row.original.originalExpiry,
+          // "DAYS LEFT": getDaysLeft(row.original.parsedExpiry),
         }))
       );
 
@@ -292,23 +293,29 @@ export default function App() {
                     : "border-slate-200 hover:border-violet-300 hover:bg-violet-50/20"
                 }`}
             >
+            
               <div className="flex flex-col items-center justify-center py-12 px-6 text-center">
-
+<label>
                 {/* icon */}
-                <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-5 transition-all ${isDragging ? "bg-violet-100 border border-violet-200" :
+                <div className={`cursor-pointer w-16 h-16 rounded-2xl flex items-center justify-center mb-5 transition-all ${isDragging ? "bg-violet-100 border border-violet-200" :
                     fileLoaded ? "bg-emerald-100 border border-emerald-200" :
                       "bg-slate-50 border border-slate-200"
-                  }`}>
+                  }`}
+                  >
+                  
                   {fileLoaded && !isDragging ? (
-                    <svg className="w-8 h-8 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                    <svg className="w-8 h-8 text-emerald-500 cursor-pointer" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                   ) : (
-                    <svg className={`w-8 h-8 transition-colors ${isDragging ? "text-violet-500" : "text-violet-400"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                    <svg className={`w-8 h-8 transition-colors cursor-pointer ${isDragging ? "text-violet-500" : "text-violet-400"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
                     </svg>
                   )}
+                  <input type="file" accept=".xlsx,.xls" onChange={handleFileInput} className="hidden" />
+                  
                 </div>
+                </label>
 
                 {fileLoaded && !isDragging ? (
                   /* ── loaded state ── */
@@ -529,8 +536,8 @@ export default function App() {
         {/* ══════════════════════ FOOTER ══════════════════════════ */}
         <footer className="max-w-5xl mx-auto px-6 pb-8 text-center">
           <p className="text-xs text-slate-300 font-medium">
-            Your data never leaves your browser — no servers, no uploads.
-          </p>
+           Your files remain private. No cloud, no storage, no tracking.
+           </p>
         </footer>
 
       </div>
