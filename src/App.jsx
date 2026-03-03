@@ -180,7 +180,6 @@ export default function App() {
         table.getRowModel().rows.map((row) => ({
           "DOMAIN NAME": row.original.domain,
           "EXPIRY DATE": row.original.originalExpiry,
-          "DAYS LEFT": getDaysLeft(row.original.parsedExpiry),
         }))
       );
 
